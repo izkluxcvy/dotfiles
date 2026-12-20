@@ -13,6 +13,8 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+typeset -U path
+path+=(/usr/local/sbin /usr/sbin /sbin)
 
 # Prompt
 setopt PROMPT_SUBST
@@ -30,7 +32,11 @@ bindkey '^[[1;5C' forward-word  # C + ->
 # Aliases
 alias clip="xsel --clipboard --input"
 alias tmux-clip="tmux load-buffer -w -"
-alias bat="batcat"
+alias ls="ls --color=auto"
+alias ll="ls -lh --color=auto"
+
+# Preferences
+export LS_COLORS="$(vivid generate nord)"
 
 # Plugins
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
